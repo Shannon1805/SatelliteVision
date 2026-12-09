@@ -1,0 +1,128 @@
+{
+  "model": "ESRGAN (RRDB generator, relativistic discriminator, VGG19 perceptual loss; TensorFlow/Keras)",
+  "quick_test_run": false,
+  "settings": {
+    "scale": 2,
+    "split": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "seed": 42,
+    "batch_size": 32,
+    "pretrain_epochs": 30,
+    "gan_epochs": 30,
+    "lr_pretrain": 0.0002,
+    "lr_gan": 0.0001,
+    "n_rrdb": 8,
+    "nf": 64,
+    "gc": 32,
+    "w_pixel": 0.01,
+    "w_perceptual": 1.0,
+    "w_adv": 0.005,
+    "vgg_layer": "block4_conv4",
+    "feature_scale": 0.01,
+    "augment": true
+  },
+  "data": {
+    "dataset_root": "/content/EuroSAT_local",
+    "hr_shape_hwc": [
+      64,
+      64,
+      3
+    ],
+    "lr_shape_hwc": [
+      32,
+      32,
+      3
+    ],
+    "n_valid_images": 14194,
+    "split_counts": {
+      "train": 11356,
+      "val": 1419,
+      "test": 1419
+    }
+  },
+  "training": {
+    "stage1_best_epoch": null,
+    "stage1_best_val_psnr_db": null,
+    "stage1_seconds": null,
+    "stage2_seconds": null
+  },
+  "test_metrics_uint8_range_255": {
+    "Bicubic (baseline)": {
+      "mse_mean": 41.474692991873674,
+      "mse_std": 57.99692866330987,
+      "psnr_mean_db": 36.11516725587372,
+      "psnr_std_db": 6.185595924961384,
+      "psnr_infinite_count": 0,
+      "ssim_mean": 0.9257408084434922,
+      "ssim_std": 0.04053952649921676,
+      "n_images": 1419
+    },
+    "SRCNN": {
+      "mse_mean": 33.46594912148374,
+      "mse_std": 44.53512152247264,
+      "psnr_mean_db": 36.35842120647048,
+      "psnr_std_db": 5.474097481257114,
+      "psnr_infinite_count": 0,
+      "ssim_mean": 0.9388250824127296,
+      "ssim_std": 0.027778464211485148,
+      "n_images": 1419
+    },
+    "ESRGAN (Stage 1, PSNR-oriented)": {
+      "mse_mean": 21.221365923497327,
+      "mse_std": 29.59470596434294,
+      "psnr_mean_db": 38.726543104839216,
+      "psnr_std_db": 5.751691846325503,
+      "psnr_infinite_count": 0,
+      "ssim_mean": 0.9573996403111303,
+      "ssim_std": 0.022704454936413463,
+      "n_images": 1419
+    },
+    "ESRGAN (final, GAN)": {
+      "mse_mean": 33.98138440638213,
+      "mse_std": 45.54365327390121,
+      "psnr_mean_db": 36.39920255000368,
+      "psnr_std_db": 5.539419700468644,
+      "psnr_infinite_count": 0,
+      "ssim_mean": 0.9354946526745341,
+      "ssim_std": 0.03107965055527449,
+      "n_images": 1419
+    }
+  },
+  "inference_time": {
+    "SRCNN": {
+      "single_image_ms_mean": 23.387356944996327,
+      "single_image_ms_std": 1.7368339758160167,
+      "single_image_n": 200,
+      "batched_total_s": 10.390704395000057,
+      "batched_ms_per_image": 7.32255418957016,
+      "batch_size": 64,
+      "device": "CPU"
+    },
+    "ESRGAN (Stage 1, PSNR-oriented)": {
+      "single_image_ms_mean": 782.2075186249958,
+      "single_image_ms_std": 237.05011393256186,
+      "single_image_n": 200,
+      "batched_total_s": 540.2260589410002,
+      "batched_ms_per_image": 380.70899150176194,
+      "batch_size": 64,
+      "device": "CPU"
+    },
+    "ESRGAN (final, GAN)": {
+      "single_image_ms_mean": 778.9120185900151,
+      "single_image_ms_std": 236.4156555140308,
+      "single_image_n": 200,
+      "batched_total_s": 537.1264919520004,
+      "batched_ms_per_image": 378.5246595856239,
+      "batch_size": 64,
+      "device": "CPU"
+    }
+  },
+  "environment": {
+    "tensorflow": "2.21.0",
+    "python": "3.13.18",
+    "numpy": "2.4.6"
+  }
+}
